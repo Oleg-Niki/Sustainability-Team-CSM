@@ -4,35 +4,114 @@
 <head>
     <meta charset="UTF-8">
     <title>SIM Mateo - Clean Energy Exhibit</title>
-    <!-- Include a decorative font for a classical look -->
     <link href="https://fonts.googleapis.com/css?family=Josefin+Sans&display=swap" rel="stylesheet">
     <style>
-        /* ------------------------------
-       Base Styles
-       ------------------------------ */
-        
-        body {
+        html, body {
+            background: #e0f7fa;
             font-family: 'Josefin Sans', sans-serif;
             margin: 0;
             padding: 0;
-            background: #e0f7fa;
             overflow-x: hidden;
             transition: background 0.5s;
         }
-        
+
+        #mode-select-screen {
+            position: fixed;
+            inset: 0;
+            background: #011c14;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9000;
+            gap: 40px;
+        }
+
+        #mode-select-screen h1 {
+            color: #fff;
+            font-size: 2.2rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin: 0;
+            opacity: 0.85;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 30px;
+        }
+
+        .mode-btn {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.5rem;
+            padding: 30px 60px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .mode-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        #btn-exhibit {
+            background: linear-gradient(135deg, #26a69a, #00796b);
+            color: #fff;
+        }
+
+        #btn-presenter {
+            background: linear-gradient(135deg, #ff8a00, #e52e71);
+            color: #fff;
+        }
+
+        .mode-desc {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            opacity: 0.7;
+            text-align: center;
+            color: #fff;
+        }
+
+        .mode-btn-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #presenter-badge {
+            display: none;
+            position: fixed;
+            top: 12px;
+            left: 14px;
+            background: rgba(229,46,113,0.9);
+            color: #fff;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 20px;
+            z-index: 1500;
+            pointer-events: none;
+        }
+
         header {
             position: fixed;
             top: 10px;
             right: 10px;
+            z-index: 1000;
             background: url('assets/background.png') no-repeat center center;
             background-size: cover;
-            z-index: 1000;
             display: none;
-            /* Shown on instructions & interactive screens */
             border: none;
-            /* Remove any default border if needed */
+            display: flex;
+            gap: 10px;
+            align-items: center;
         }
-        
+
         header button {
             padding: 15px 25px;
             font-size: 18px;
@@ -42,19 +121,16 @@
             border-radius: 5px;
             cursor: pointer;
             transition: transform 0.2s ease, background-color 0.3s;
+            font-family: 'Josefin Sans', sans-serif;
         }
-        
+
         header button:hover {
             transform: scale(1.1);
             background-color: #004d40;
         }
-        /* ------------------------------
-       Start Screen
-       ------------------------------ */
-        
+
         #start-screen {
             position: relative;
-            /* Establishes a positioning context */
             height: 100vh;
             display: flex;
             flex-direction: column;
@@ -65,19 +141,14 @@
             text-align: center;
             animation: fadeIn 1s forwards;
         }
-        
+
         #start-screen button {
             position: absolute;
-            /* Positions the button relative to #start-screen */
             bottom: 40px;
-            /* Adjust distance from the bottom */
             right: 40px;
-            /* Adjust distance from the right */
             font-family: 'Cinzel', serif;
             font-size: 2.5rem;
-            /* Increased font size for a bigger appearance */
             padding: 25px 50px;
-            /* Increased padding */
             background: linear-gradient(45deg, #ff8a00, #e52e71);
             color: #fff;
             border: none;
@@ -85,15 +156,12 @@
             cursor: pointer;
             transition: transform 0.3s, box-shadow 0.3s;
         }
-        
+
         #start-screen button:hover {
             transform: scale(1.1);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
-        /* ------------------------------
-       Instruction Container
-       ------------------------------ */
-        
+
         #instruction-container {
             display: none;
             height: 100vh;
@@ -104,7 +172,7 @@
             text-align: center;
             animation: fadeIn 1s forwards;
         }
-        
+
         .instruction-screen {
             height: 100vh;
             width: 100%;
@@ -116,7 +184,7 @@
             justify-content: center;
             align-items: center;
         }
-        
+
         .instruction-screen img {
             width: 100%;
             height: 100vh;
@@ -124,26 +192,16 @@
             margin: 0;
             padding: 0;
         }
-        /* .instruction-screen p {
-            font-size: 1.5rem;
-            color: #333;
-            margin: 10px 20px;
-        } */
-        
+
         #instruction-nav {
             position: relative;
             width: 100%;
             height: 0;
         }
-        
-        #instruction-back {
-            left: 40px;
-        }
-        
-        #instruction-next {
-            right: 40px;
-        }
-        
+
+        #instruction-back { left: 40px; }
+        #instruction-next { right: 40px; }
+
         #instruction-nav button {
             position: absolute;
             bottom: 40px;
@@ -157,55 +215,28 @@
             cursor: pointer;
             transition: transform 0.3s, box-shadow 0.3s;
         }
-        
+
         #instruction-nav button:hover {
             transform: scale(1.1);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
-        /* ------------------------------
-       Trying new class for instruction buttons
-       ------------------------------ */
-        
-        .instruction-btn {
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 2.5rem;
-            padding: 25px 50px;
-            background: linear-gradient(45deg, #ff8a00, #e52e71);
-            color: #fff;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        
-        .instruction-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-        /* ------------------------------
-       Main Interactive Screen
-       ------------------------------ */
-        
+
         #main-screen {
             display: none;
             height: 100vh;
             overflow-y: auto;
             animation: fadeIn 0.5s forwards;
         }
-        /* ------------------------------
-       Controls: Add/Remove Card Buttons
-       ------------------------------ */
-        
+
         #controls {
             text-align: center;
             margin: 20px 0;
         }
-        
+
         #controls button {
             font-size: 1.2rem;
             padding: 10px 20px;
             margin: 0 10px;
-            /* The default background can be overridden by individual button styles below */
             background: linear-gradient(45deg, #26a69a, #00796b);
             color: #fff;
             border: none;
@@ -213,46 +244,36 @@
             cursor: pointer;
             transition: transform 0.3s, box-shadow 0.3s;
         }
-        
+
         #controls button:hover {
             transform: scale(1.1);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
-        /* Specific styles for each control button */
-        
-        #controls #add-card {
-            background: #B0BD5E;
-        }
-        
-        #controls #remove-card {
-            background: #EA5F57;
-        }
-        /* ------------------------------
-       Scenario Pages
-       ------------------------------ */
-        
+
+        #controls #add-card    { background: #B0BD5E; }
+        #controls #remove-card { background: #EA5F57; }
+
         .scenario {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             padding-top: 60px;
-            /* This pushes all the content down */
         }
-        
+
         .transparent-overlay {
             position: absolute;
             top: 200px;
-            /* Adjust as needed */
             left: 50%;
             transform: translateX(-50%);
             max-width: 80%;
             height: auto;
             opacity: 0.35;
         }
-        
+
         #scenario1-page,
-        #scenario2-page {
+        #scenario2-page,
+        #transition-screen {
             height: calc(100vh - 80px);
             display: none;
             flex-direction: column;
@@ -264,7 +285,7 @@
             padding: 20px;
             box-sizing: border-box;
         }
-        
+
         #scenario1-page .scenario,
         #scenario2-page .scenario {
             width: 90%;
@@ -276,935 +297,1063 @@
             border-radius: 8px;
             text-align: left;
         }
-        
+
         #scenario1-page h2,
-        #scenario2-page h2 {
-            color: #558b2f;
+        #scenario2-page h2 { 
+            color: #1b5e20; /* Darkened from #558b2f */
+            font-size: 2.4rem; /* Explicitly increased font size */
+            font-weight: 800; /* Made bolder for emphasis */
         }
-        
+
         .cards-container {
             display: flex;
             justify-content: center;
             margin-top: 50px;
         }
-        
+
         .card {
-            width: 50px;
-            height: 75px;
+            width: 90px;
+            height: 135px;
             border: 2px solid #555;
-            margin: 5px;
+            margin: 10px;
             background: #EA5F57;
             border-radius: 4px;
             transition: background 0.3s, transform 0.3s;
+            position: relative;
         }
-        
+
         .card.green {
             background: #B0BD5E;
             transform: scale(1.05);
         }
-        
+
+        .card-percentage {
+            position: absolute;
+            top: -35px; /* Adjusted slightly upward to accommodate the larger font */
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.8rem; /* Increased from 1rem */
+            font-weight: 900;  /* Made bolder for better visibility */
+            color: #000000;    /* Darkened from #424242 */
+            white-space: nowrap;
+        }
+
         .message {
             margin-top: 10px;
             font-weight: bold;
             color: #424242;
+            font-size: 1.5rem; /* Add this line to increase the text size */
         }
-        /* ------------------------------
-       Scenario Navigation
-       ------------------------------ */
-        
-        #scenario-nav {
-            margin-top: 20px;
+
+        /* ==========================================
+           SURVEY OVERLAY
+        ========================================== */
+        #survey-overlay {
+            position: fixed; inset: 0; background: rgba(0, 77, 64, 0.98);
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10000; color: white; text-align: center;
         }
-        
-        #scenario-nav button {
+        .survey-btn {
+            background: #00bfa5; border: none; padding: 20px 35px;
+            color: white; border-radius: 8px; cursor: pointer; font-size: 1.8rem;
+            transition: background 0.3s, transform 0.1s;
             font-family: 'Josefin Sans', sans-serif;
-            font-size: 2.5rem;
-            padding: 25px 50px;
-            background: linear-gradient(45deg, #ff8a00, #e52e71);
+        }
+        .survey-btn:hover { background: #00897b; transform: scale(1.05); }
+        .scale-label { font-size: 1.3rem; opacity: 0.9; width: 140px; line-height: 1.4; }
+
+        /* ==========================================
+           100% CELEBRATION OVERLAY
+        ========================================== */
+        #celebration-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at center, #003825 0%, #000d06 100%);
+            z-index: 5000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #celebration-overlay.active {
+            display: flex;
+        }
+
+        .celebration-percent {
+            font-size: 28vw;
+            font-weight: 900;
+            font-family: 'Josefin Sans', sans-serif;
+            color: transparent;
+            -webkit-text-stroke: 3px #4caf50;
+            background: linear-gradient(135deg, #69f0ae, #00e676, #b9f6ca, #69f0ae);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            opacity: 0;
+            transform: scale(0.3) translateY(60px);
+            animation: celebIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+            position: relative;
+            z-index: 2;
+            text-shadow: none;
+            filter: drop-shadow(0 0 60px rgba(105, 240, 174, 0.6));
+        }
+
+        .celebration-sub {
+            font-size: 3vw;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #a5d6a7;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: celebSubIn 0.7s ease 1.1s forwards;
+            position: relative;
+            z-index: 2;
+            margin-top: -2vw;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid rgba(105, 240, 174, 0.15);
+            animation: expandRing 2.5s ease-out infinite;
+        }
+
+        .ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+        .ring:nth-child(2) { width: 200px; height: 200px; animation-delay: 0.5s; }
+        .ring:nth-child(3) { width: 200px; height: 200px; animation-delay: 1s; }
+
+        @keyframes expandRing {
+            0%   { transform: scale(1);  opacity: 0.6; }
+            100% { transform: scale(8);  opacity: 0; }
+        }
+
+        @keyframes celebIn {
+            0%   { opacity: 0; transform: scale(0.3) translateY(60px); }
+            60%  { transform: scale(1.08) translateY(-10px); }
+            80%  { transform: scale(0.97) translateY(4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes celebSubIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confetti-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .button-click { animation: pop 0.2s ease; }
+
+        @keyframes pop {
+            0%   { transform: scale(1);   }
+            50%  { transform: scale(0.9); }
+            100% { transform: scale(1);   }
+        }
+
+        .shake { animation: shake 0.5s; }
+
+        @keyframes shake {
+            0%   { transform: translateX(0);   }
+            25%  { transform: translateX(-5px); }
+            50%  { transform: translateX(5px);  }
+            75%  { transform: translateX(-5px); }
+            100% { transform: translateX(0);   }
+        }
+
+        /* Countdown ticker on celebration screen */
+        #celebration-countdown {
+            position: relative;
+            z-index: 3;
+            margin-top: 2vw;
+            font-size: 1.4vw;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(165, 214, 167, 0.75);
+            opacity: 0;
+            animation: celebSubIn 0.7s ease 1.6s forwards;
+        }
+
+        #celebration-countdown span {
+            color: #69f0ae;
+            font-weight: bold;
+        }
+
+        /* Presenter restart button on celebration overlay */
+        #presenter-restart-celebration {
+            display: none;
+            position: relative;
+            z-index: 3;
+            margin-top: 3vw;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 18px 48px;
+            background: linear-gradient(135deg, #ff8a00, #e52e71);
             color: #fff;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            margin: 0 10px;
+            opacity: 0;
+            animation: celebSubIn 0.7s ease 1.6s forwards;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 24px rgba(229,46,113,0.4);
         }
-        
-        #scenario-nav button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+        #presenter-restart-celebration:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 32px rgba(229,46,113,0.6);
         }
-        /* ------------------------------
-       Animations and Modal Styles
-       ------------------------------ */
-        
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+
+        #theEndScreen { display: none; position: relative; }
+
+        #theEndContent {
+            text-align: center;
+            padding: 20px;
         }
-        
-        .button-click {
-            animation: pop 0.2s ease;
-        }
-        
-        @keyframes pop {
-            0% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(0.9);
-            }
-            100% {
-                transform: scale(1);
-            }
-        }
-        
-        .shake {
-            animation: shake 0.5s;
-        }
-        
-        @keyframes shake {
-            0% {
-                transform: translateX(0);
-            }
-            25% {
-                transform: translateX(-5px);
-            }
-            50% {
-                transform: translateX(5px);
-            }
-            75% {
-                transform: translateX(-5px);
-            }
-            100% {
-                transform: translateX(0);
-            }
-        }
-        
-        #modal,
-        #finalModal {
+
+        /* Presenter restart button overlaid on the end screen */
+        #presenter-restart-end {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            bottom: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 22px 60px;
+            background: linear-gradient(135deg, #ff8a00, #e52e71);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
             z-index: 2000;
+            box-shadow: 0 8px 28px rgba(229,46,113,0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        
-        #modal-content,
-        #finalModalContent {
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            max-width: 350px;
-            margin: 150px auto;
-            text-align: center;
+
+        #presenter-restart-end:hover {
+            transform: translateX(-50%) scale(1.08);
+            box-shadow: 0 14px 36px rgba(229,46,113,0.65);
         }
-        
+
         @media (max-width: 800px) {
-            #start-screen h1 {
-                font-size: 15vh;
-            }
-            .instruction-screen p {
-                font-size: 1.2rem;
-            }
+            #start-screen h1 { font-size: 15vh; }
+            .instruction-screen p { font-size: 1.2rem; }
             #scenario1-page .scenario,
-            #scenario2-page .scenario {
-                width: 95%;
-            }
+            #scenario2-page .scenario { width: 95%; }
+            .mode-buttons { flex-direction: column; }
         }
-        
+
         @media (max-width: 1024px) {
             #instruction-nav button {
                 font-size: 2rem;
-                /* Reduce font size */
                 padding: 15px 30px;
-                /* Reduce padding */
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- Header with Restart button (visible on instructions and interactive screens) -->
-    <header id="header">
+
+    <div id="mode-select-screen">
+        <h1>Select Mode</h1>
+        <div class="mode-buttons">
+            <div class="mode-btn-wrap">
+                <button class="mode-btn" id="btn-exhibit"> Exhibit Mode</button>
+                <div class="mode-desc"></div>
+            </div>
+            <div class="mode-btn-wrap">
+                <button class="mode-btn" id="btn-presenter"> Presenter Mode</button>
+                <div class="mode-desc"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="presenter-badge">PRESENTER MODE</div>
+
+    <header id="header" style="display:none;">
         <button id="restart-button">Restart</button>
     </header>
 
-    <!-- Start Screen -->
-    <div id="start-screen">
-        <!--<h1>WELCOME TO SIM MATEO</h1>-->
+    <div id="start-screen" style="display:none;">
         <button id="start-button">START</button>
     </div>
 
-    <!-- Instruction Container -->
     <div id="instruction-container">
-        <!-- Instruction Screen 1 -->
         <div id="instruction-screen-1" class="instruction-screen">
             <img src="assets/instructions1.png" alt="Instruction 1">
-            <!-- <p>Each green card represents 10% of clean electricity.</p> -->
         </div>
-        <!-- Instruction Screen 2 -->
         <div id="instruction-screen-2" class="instruction-screen">
-            <img src="assets/instructions2.png" alt="Instruction 2">
-            <!-- <p>Each red card represents 10% of traditional carbon‑intensive energy.</p> -->
+            <img src="assets/instructions3.png" alt="Instruction 2">
         </div>
-        <!-- Instruction Screen 3 -->
-        <div id="instruction-screen-3" class="instruction-screen">
-            <img src="assets/instructions3.png" alt="Instruction 3">
-            <!-- <p>Tap each card on SIM Mateo's generator to visualize the amount of clean electricity the area is using.</p> -->
-        </div>
-        <!-- Navigation for instructions -->
         <div id="instruction-nav">
             <button id="instruction-back">Back</button>
             <button id="instruction-next">Next</button>
         </div>
     </div>
 
-    <!-- Main Interactive Screen -->
     <div id="main-screen">
-        <!-- Controls: (Hidden now so website doesn't send commands) -->
         <div id="controls" style="display: none;">
             <button id="add-card">Green Card</button>
             <button id="remove-card">Red Card</button>
         </div>
-        <!-- Win Animation -->
         <div id="extra-animation" style="display: none; position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 10000;">
             <img src="assets/confetti.gif" alt="Extra Animation - confetti">
         </div>
         <div id="sunburst" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
             <img src="assets/sunburst.gif" alt="Sun Burst Animation">
         </div>
-        <!-- Scenario 1 Page -->
+
         <div id="scenario1-page">
             <div class="scenario">
                 <img src="assets/california.png" alt="Transparent California Overlay" class="transparent-overlay">
-                <h2 style="text-align: center;">
-                    TAKE A GUESS!?
-                </h2>
-                <!-- Card containers with 10 separate card elements -->
+                <h2 style="text-align: center;">TAKE A GUESS!</h2>
                 <div class="cards-container" id="cards-all">
-                    <div class="card" id="card-a1"></div>
-                    <div class="card" id="card-a2"></div>
-                    <div class="card" id="card-c1"></div>
-                    <div class="card" id="card-c2"></div>
-                    <div class="card" id="card-d1"></div>
-                    <div class="card" id="card-d2"></div>
-                    <div class="card" id="card-d3"></div>
-                    <div class="card" id="card-e1"></div>
-                    <div class="card" id="card-e2"></div>
-                    <div class="card" id="card-f1"></div>
+                    <div class="card" id="card-a1"><span class="card-percentage">20%</span></div>
+                    <div class="card" id="card-c1"><span class="card-percentage">40%</span></div>
+                    <div class="card" id="card-d1"><span class="card-percentage">60%</span></div>
+                    <div class="card" id="card-e1"><span class="card-percentage">80%</span></div>
+                    <div class="card" id="card-f1"><span class="card-percentage">100%</span></div>
                 </div>
                 <div class="message" id="message-ca"></div>
                 <h2 style="text-align: center;">
                     What percentage of California's electricity is clean? (e.g. solar, hydro, wind, nuclear)
                 </h2>
             </div>
-            <!-- Back button and Next button commented out for now: -->
-            <!-- <div id="scenario-nav">
-                <button id="scenario1-back">Back</button>
-                <button id="scenario1-next">Next</button>
-            </div> -->
         </div>
-        <!-- Scenario 2 Page (if needed; you can use a similar structure) -->
+
+        <div id="transition-screen" style="display: none;">
+            <div style="background: rgba(255, 255, 255, 0.92); padding: 50px; border-radius: 24px; box-shadow: 0 15px 40px rgba(0,0,0,0.25); max-width: 750px; border: 2px solid #00796b;">
+                <h1 style="color: #e52e71; font-size: 3.5rem; margin: 0 0 20px 0; letter-spacing: 0.05em; font-weight: bold;">That's right! California currently uses 56% clean energy!</h1>
+                <p style="color: #004d40; font-size: 2.2rem; line-height: 1.4; margin: 0 0 40px 0; font-weight: normal;">What percentage of San Mateo County's electricity is clean?</p>
+                <button id="transition-next-btn" style="font-family: 'Josefin Sans', sans-serif; font-size: 2.2rem; padding: 20px 55px; background: linear-gradient(45deg, #ff8a00, #e52e71); color: #fff; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 20px rgba(229,46,113,0.3); transition: transform 0.2s;">Let's Find Out!</button>
+            </div>
+        </div>
+
         <div id="scenario2-page" style="display: none;">
             <div class="scenario">
                 <img src="assets/smc.png" alt="Transparent SMC Overlay" class="transparent-overlay">
-                <!-- For Scenario 2, if you wish to have a similar layout -->
                 <div class="cards-container" id="cards-all-sm">
-                    <div class="card" id="card-a1-sm"></div>
-                    <div class="card" id="card-a2-sm"></div>
-                    <div class="card" id="card-c1-sm"></div>
-                    <div class="card" id="card-c2-sm"></div>
-                    <div class="card" id="card-d1-sm"></div>
-                    <div class="card" id="card-d2-sm"></div>
-                    <div class="card" id="card-d3-sm"></div>
-                    <div class="card" id="card-e1-sm"></div>
-                    <div class="card" id="card-e2-sm"></div>
-                    <div class="card" id="card-f1-sm"></div>
+                    <div class="card" id="card-a1-sm"><span class="card-percentage">20%</span></div>
+                    <div class="card" id="card-a2-sm"><span class="card-percentage">40%</span></div>
+                    <div class="card" id="card-c1-sm"><span class="card-percentage">60%</span></div>
+                    <div class="card" id="card-c2-sm"><span class="card-percentage">80%</span></div>
+                    <div class="card" id="card-d1-sm"><span class="card-percentage">100%</span></div>
                 </div>
                 <div class="message" id="message-sm"></div>
                 <h2 style="text-align: center;">
                     What percentage of San Mateo County's electricity is clean?
                 </h2>
             </div>
-            <!-- Back button commented out for now: -->
-            <!-- <div id="scenario-nav">
-                <button id="scenario2-back">Back</button>
-            </div> -->
         </div>
     </div>
 
-    <!-- Modal for Scenario 1 congratulatory popup -->
-    <div id="modal">
-        <div id="modal-content">
-            <h2>Congratulations!</h2>
-            <p>Great job! Keep guessing the current state in San Mateo County!</p>
-            <button id="modal-close">Close</button>
+    <div id="survey-overlay">
+        <div id="survey-q1">
+            <h1 style="font-size: 2.8rem; margin-bottom: 10px;">How much did this activity help you understand clean energy use in California and San Mateo County?</h1>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px;">
+                <span class="scale-label">1<br>(Not much)</span>
+                <div style="display: flex; gap: 10px;">
+                    <button id="sq1-1" class="survey-btn" onclick="saveSurveyQ1(1)">1</button>
+                    <button id="sq1-2" class="survey-btn" onclick="saveSurveyQ1(2)">2</button>
+                    <button id="sq1-3" class="survey-btn" onclick="saveSurveyQ1(3)">3</button>
+                    <button id="sq1-4" class="survey-btn" onclick="saveSurveyQ1(4)">4</button>
+                    <button id="sq1-5" class="survey-btn" onclick="saveSurveyQ1(5)">5</button>
+                </div>
+                <span class="scale-label">5<br>(A lot)</span>
+            </div>
+        </div>
+
+        <div id="survey-q2" style="display:none;">
+            <h1 style="font-size: 2.8rem; margin-bottom: 10px;">Was the activity easy to understand?</h1>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px;">
+                <span class="scale-label">1<br>(Confusing)</span>
+                <div style="display: flex; gap: 10px;">
+                    <button id="sq2-1" class="survey-btn" onclick="submitFinalSurvey(1)">1</button>
+                    <button id="sq2-2" class="survey-btn" onclick="submitFinalSurvey(2)">2</button>
+                    <button id="sq2-3" class="survey-btn" onclick="submitFinalSurvey(3)">3</button>
+                    <button id="sq2-4" class="survey-btn" onclick="submitFinalSurvey(4)">4</button>
+                    <button id="sq2-5" class="survey-btn" onclick="submitFinalSurvey(5)">5</button>
+                </div>
+                <span class="scale-label">5<br>(Very easy)</span>
+            </div>
         </div>
     </div>
 
-    <!-- Final Modal for congratulatory message -->
-    <div id="finalModal">
-        <div id="finalModalContent">
-            <h2>Congratulations!</h2>
-            <p>
-                You have completed the challenge! Renewable energy is essential for a sustainable future. Clean energy reduces greenhouse gas emissions, improves air quality, and creates green jobs. Keep learning about renewable energy and help build a better tomorrow!
-            </p>
-            <button id="theEndButton">The End</button>
-        </div>
+    <div id="celebration-overlay">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="celebration-percent" id="celebration-percent-text">100%</div>
+        <div class="celebration-sub">San Mateo County · 100% Clean Electricity</div>
+        <div id="celebration-countdown">Restarting in <span id="celeb-countdown-num">8</span>s</div>
+        <button id="presenter-restart-celebration">Restart Exhibit</button>
     </div>
 
-    <!-- THE END Screen -->
-    <div id="theEndScreen" style="display: none;">
-        <div id="theEndContent" style="text-align: center; padding: 20px;">
+    <div id="theEndScreen">
+        <div id="theEndContent">
             <img src="assets/gameover.jpg" alt="Game Over" style="width: 100vw; height: 100vh; object-fit: cover;">
         </div>
+        <button id="presenter-restart-end">Restart Exhibit</button>
     </div>
 
-
     <script>
-        // Wrap all DOM-related code in a DOMContentLoaded callback
-        document.addEventListener("DOMContentLoaded", function() {
+        window.isRemoteAction = false;
 
-            // ------------------------------
-            // DOM Element References
-            // ------------------------------
-            const startButton = document.getElementById('start-button');
-            const startScreen = document.getElementById('start-screen');
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Global click listener for button syncing
+            document.addEventListener('click', (e) => {
+                if (window.isRemoteAction) return;
+
+                const btn = e.target.closest('button');
+                if (btn && btn.id) {
+                    if (socket && socket.readyState === WebSocket.OPEN) {
+                        socket.send(JSON.stringify({ type: 'SYNC_CLICK', id: btn.id }));
+                    }
+                }
+            });
+
+            // ==========================================
+            // MODE STATE & SURVEY STATE
+            // ==========================================
+            let appMode = null; // 'exhibit' | 'presenter'
+            let surveyData = { q1Help: "" };
+
+            const modeSelectScreen  = document.getElementById('mode-select-screen');
+            const btnExhibit        = document.getElementById('btn-exhibit');
+            const btnPresenter      = document.getElementById('btn-presenter');
+            const presenterBadge    = document.getElementById('presenter-badge');
+
+            btnExhibit.addEventListener('click', () => selectMode('exhibit'));
+            btnPresenter.addEventListener('click', () => selectMode('presenter'));
+
+            function selectMode(mode) {
+                appMode = mode;
+                modeSelectScreen.style.display = 'none';
+                presenterBadge.style.display = (mode === 'presenter') ? 'block' : 'none';
+                if (mode === 'presenter') {
+                    header.style.display = 'flex';
+                    mainScreen.style.display = 'block';
+                    showScenario1();
+                } else {
+                    startScreen.style.display = 'flex';
+                }
+            }
+
+            // ==========================================
+            // DOM REFS
+            // ==========================================
+            const startButton          = document.getElementById('start-button');
+            const startScreen          = document.getElementById('start-screen');
             const instructionContainer = document.getElementById('instruction-container');
-            const instructionScreens = document.getElementsByClassName('instruction-screen');
-            const instructionBack = document.getElementById('instruction-back');
-            const instructionNext = document.getElementById('instruction-next');
-            const mainScreen = document.getElementById('main-screen');
-            const header = document.getElementById('header');
-            const restartButton = document.getElementById('restart-button');
-            const scenario1Page = document.getElementById('scenario1-page');
-            // Define the Scenario 1 card container as cardsCA (using the correct id "cards-all")
-            const cardsCA = document.getElementById('cards-all');
-            // Correct the Scenario 2 card container using the id "cards-all-sm"
-            const cardsSM = document.getElementById('cards-all-sm');
-            const messageCA = document.getElementById('message-ca');
-            const scenario1Next = document.getElementById('scenario1-next');
-            const scenario2Page = document.getElementById('scenario2-page');
-            const messageSM = document.getElementById('message-sm');
-            const scenario2Back = document.getElementById('scenario2-back');
-            const addCardButton = document.getElementById('add-card');
-            const removeCardButton = document.getElementById('remove-card');
-            const modal = document.getElementById('modal');
-            const modalClose = document.getElementById('modal-close');
-            const finalModal = document.getElementById('finalModal');
-            const theEndScreen = document.getElementById('theEndScreen');
-            const theEndButton = document.getElementById('theEndButton');
+            const instructionScreens   = document.getElementsByClassName('instruction-screen');
+            const instructionBack      = document.getElementById('instruction-back');
+            const instructionNext      = document.getElementById('instruction-next');
+            const mainScreen           = document.getElementById('main-screen');
+            const header               = document.getElementById('header');
+            const restartButton        = document.getElementById('restart-button');
+            const scenario1Page        = document.getElementById('scenario1-page');
+            const cardsCA              = document.getElementById('cards-all');
+            const cardsSM              = document.getElementById('cards-all-sm');
+            const messageCA            = document.getElementById('message-ca');
+            const scenario2Page        = document.getElementById('scenario2-page');
+            const messageSM            = document.getElementById('message-sm');
+            const celebrationOverlay   = document.getElementById('celebration-overlay');
+            const celebrationText      = document.getElementById('celebration-percent-text');
+            const celebCountdownNum    = document.getElementById('celeb-countdown-num');
+            const celebCountdownEl     = document.getElementById('celebration-countdown');
+            const presenterRestartCeleb= document.getElementById('presenter-restart-celebration');
+            const presenterRestartEnd  = document.getElementById('presenter-restart-end');
+            const theEndScreen         = document.getElementById('theEndScreen');
+            const surveyOverlay        = document.getElementById('survey-overlay');
+            const transitionScreen     = document.getElementById('transition-screen');
+            const transitionNextBtn    = document.getElementById('transition-next-btn');
 
-            if (theEndButton) {
-                theEndButton.addEventListener('click', () => {
-                    hideFinalModal();
-                    showTheEndScreen();
+            const boardCommands = ["A1", "C1", "D1", "E1", "F1"];
+
+            // ==========================================
+            // SURVEY LOGIC
+            // ==========================================
+            window.startResetSequence = function() {
+                surveyOverlay.style.display = 'flex';
+                document.getElementById('survey-q1').style.display = 'block';
+                document.getElementById('survey-q2').style.display = 'none';
+            };
+
+            window.saveSurveyQ1 = function(score) {
+                surveyData.q1Help = score;
+                document.getElementById('survey-q1').style.display = 'none';
+                document.getElementById('survey-q2').style.display = 'block';
+            };
+
+            window.submitFinalSurvey = function(q2Ease) {
+                fetch('/api/log-survey', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        learned: surveyData.q1Help,
+                        confidence: q2Ease
+                    })
+                }).finally(() => {
+                    surveyOverlay.style.display = 'none';
+                    resetExhibit();
                 });
-            } else {
-                console.error("Element with ID 'theEndButton' not found.");
-            }
+            };
 
-            // ------------------------------
-            // Helper: animateButton
-            // ------------------------------
-            /**
-             * animateButton(button)
-             *
-             * Adds the "button-click" class to the button element to provide a pop animation,
-             * then removes it after 200 milliseconds.
-             *
-             * @param {HTMLElement} button - The button element to animate.
-             */
-            function animateButton(button) {
-                button.classList.add('button-click');
-                setTimeout(function() {
-                    button.classList.remove('button-click');
-                }, 200);
-            }
-
-            // ------------------------------
-            // Helper: animateElement
-            // ------------------------------
-            /**
-             * animateElement(element, animationClass, duration)
-             *
-             * Adds the specified animation class to an element and removes it after the specified duration.
-             *
-             * @param {HTMLElement} element - The element to animate.
-             * @param {string} animationClass - The CSS class that defines the animation.
-             * @param {number} [duration=500] - The duration in milliseconds after which the class is removed.
-             */
-            function animateElement(element, animationClass, duration) {
-                duration = duration || 500;
-                element.classList.add(animationClass);
-                setTimeout(function() {
-                    element.classList.remove(animationClass);
-                }, duration);
-            }
-
-            // ------------------------------
-            // Sound Effects Setup
-            // ------------------------------
-            const clickSound = new Audio('assets/SoundWindowsNavigationStart.wav');
-            const scenarioCASound_Start = new Audio('assets/05-California.mp3');
-            const scenarioCASound_30 = new Audio('assets/SoundScenarioCA_30.mp3');
-            const scenarioCASound_win = new Audio('assets/SoundScenarioCA_win.mp3');
-            const scenarioSMCSound_Start = new Audio('assets/SoundScenarioSMC_Start.mp3');
-            const scenarioSMCSound_70 = new Audio('assets/SoundScenarioSMC_70.mp3');
-            const scenarioSMCSound_win = new Audio('assets/SoundScenarioSMC_win.mp3');
-            const wrongSound = new Audio('assets/SoundWindowsCriticalStop.mp3');
-            const welcomeSound = new Audio('assets/01-Welcome.mp3');
-            const instruction1Sound = new Audio('assets/02-Green Card.mp3');
-            const instruction2Sound = new Audio('assets/03-Red Card.mp3');
-            const instruction3Sound = new Audio('assets/04-Tap.mp3');
-            const winSound = new Audio('assets/Tada_final.mp3');
-            const wrongWrongSound = new Audio('assets/SoundWindowsCriticalWarning.mp3');
-
-            // ------------------------------
-            // Global Variables and DOM References
-            // ------------------------------
-
+            // ==========================================
+            // STATE
+            // ==========================================
             let socket;
             let instructionSoundTimer;
-            let currentSound = null; // Variable to track the currently playing sound
-            let cardCount = 0; // Progress variable: Scenario 1 starts at 0
-            let currentInstruction = 1;
-            const totalInstructions = 3;
-            let consecutiveRedCount = 0; //count consecutive red cards
-            let milestone30Played = false;
-            let milestone56Played = false;
-            let milestone70Played = false;
-            let milestone100Played = false;
+            let currentSound         = null;
+            let currentInstruction   = 1;
+            const totalInstructions  = 2;
+            let consecutiveRedCount  = 0;
 
+            let lastScanTimeByStation = {};
+            const DEBOUNCE_MS = 1500;
+            let usedStations = new Set();
 
-            // ------------------------------
-            // WebSocket Integration
-            // ------------------------------
-            socket = new WebSocket("ws://localhost:80");
-            socket.onopen = () => {
-                console.log("Connected to SIM Mateo WebSocket server");
-            };
-            // Update the onmessage handler so that it updates card container colors.
-            socket.onmessage = (event) => {
-                console.log("Received from Arduino:", event.data);
+            let milestoneCA40Played  = false; 
+            let milestoneCAWinPlayed = false;  
+            let milestone100Played   = false;  
 
-                let rawMsg = event.data.trim();
-                console.log("Raw message:", rawMsg);
+            // ==========================================
+            // INACTIVITY (EXHIBIT ONLY)
+            // ==========================================
+            let inactivityTimer   = null;
+            let countdownTimer    = null;
+            let inactivityOverlay = null;
+            const INACTIVITY_MS   = 60000;
+            const COUNTDOWN_SEC   = 60;
 
-                // Strip any prefix like "FROM NANO ..." if present.
-                if (rawMsg.toLowerCase().includes("from nano")) {
-                    const colonIndex = rawMsg.indexOf(":");
-                    if (colonIndex !== -1) {
-                        rawMsg = rawMsg.substring(colonIndex + 1).trim();
+            function resetInactivityTimer() {
+                if (appMode !== 'exhibit') return;
+                if (inactivityTimer === null && inactivityOverlay === null) return;
+                clearTimeout(inactivityTimer);
+                inactivityTimer = setTimeout(showInactivityPrompt, INACTIVITY_MS);
+            }
+
+            function startInactivityWatch() {
+                if (appMode !== 'exhibit') return;
+                clearTimeout(inactivityTimer);
+                clearInterval(countdownTimer);
+                inactivityTimer = setTimeout(showInactivityPrompt, INACTIVITY_MS);
+            }
+
+            function stopInactivityWatch() {
+                clearTimeout(inactivityTimer);
+                clearInterval(countdownTimer);
+                inactivityTimer = null;
+                countdownTimer  = null;
+                if (inactivityOverlay) {
+                    inactivityOverlay.remove();
+                    inactivityOverlay = null;
+                }
+            }
+
+            function showInactivityPrompt() {
+                inactivityOverlay = document.createElement('div');
+                inactivityOverlay.style.cssText = `
+                    position: fixed; inset: 0; background: rgba(0,0,0,0.80);
+                    display: flex; flex-direction: column; align-items: center;
+                    justify-content: center; z-index: 9999;
+                    font-family: 'Josefin Sans', sans-serif; color: white; text-align: center;
+                `;
+                inactivityOverlay.innerHTML = `
+                    <div style="font-size: 2.5rem; margin-bottom: 20px;">Are you still there?</div>
+                    <div id="inactivity-countdown" style="font-size: 6rem; font-weight: bold; margin-bottom: 30px; color: #ff8a00;">${COUNTDOWN_SEC}</div>
+                    <button id="inactivity-confirm" style="
+                        font-family: 'Josefin Sans', sans-serif;
+                        font-size: 1.5rem; padding: 18px 50px;
+                        background: linear-gradient(45deg, #26a69a, #00796b);
+                        color: white; border: none; border-radius: 50px; cursor: pointer;">
+                        Yes, I'm here!
+                    </button>
+                `;
+                document.body.appendChild(inactivityOverlay);
+
+                document.getElementById('inactivity-confirm').addEventListener('click', () => {
+                    stopInactivityWatch();
+                    startInactivityWatch();
+                });
+
+                let secondsLeft = COUNTDOWN_SEC;
+                const countdownEl = document.getElementById('inactivity-countdown');
+                countdownTimer = setInterval(() => {
+                    secondsLeft--;
+                    countdownEl.textContent = secondsLeft;
+                    if (secondsLeft <= 0) {
+                        clearInterval(countdownTimer);
+                        stopInactivityWatch();
+                        resetExhibit();
                     }
-                }
-                console.log("Processed message after prefix removal:", rawMsg);
+                }, 1000);
+            }
 
-                const message = rawMsg.toLowerCase();
-                const regex = /^(a1|a2|c1|c2|d1|d2|d3|e1|e2|f1)_(green|red)$/i;
-                const match = message.match(regex);
-                if (!match) {
-                    console.warn("Ignoring non-command message:", message);
-                    return;
-                }
+            ['mousemove', 'mousedown', 'keydown', 'touchstart'].forEach(evt => {
+                document.addEventListener(evt, resetInactivityTimer, { passive: true });
+            });
 
-                const board = match[1].toLowerCase();
-                const color = match[2].toLowerCase();
-                console.log(`Parsed command: board = ${board}, color = ${color}`);
+            // ==========================================
+            // AUDIO
+            // ==========================================
+            // Interface sounds (plays concurrently with voice)
+            const clickSound             = new Audio('assets/SoundWindowsNavigationStart.wav');
+            const wrongSound             = new Audio('assets/SoundWindowsCriticalStop.mp3');
+            const wrongWrongSound        = new Audio('assets/SoundWindowsCriticalWarning.mp3');
 
-                // Choose the correct card element based on which scenario is visible.
-                let cardId;
-                if (scenario1Page.style.display !== 'none') {
-                    cardId = "card-" + board;
-                } else if (scenario2Page.style.display !== 'none') {
-                    cardId = "card-" + board + "-sm";
-                }
-                const cardElement = document.getElementById(cardId);
-                if (!cardElement) {
-                    console.error("No card element found with id:", cardId);
-                    return;
-                }
+            // Voice and milestone sounds (managed by playSound to prevent overlapping)
+            const scenarioCASound_Start  = new Audio('assets/05-California.mp3');
+            const scenarioCASound_30     = new Audio('assets/SoundScenarioCA_30.mp3');
+            const scenarioCASound_win    = new Audio('assets/SoundScenarioCA_win.mp3');
+            const scenarioSMCSound_Start = new Audio('assets/SoundScenarioSMC_Start.mp3');
+            const scenarioSMCSound_70    = new Audio('assets/SoundScenarioSMC_70.mp3');
+            const scenarioSMCSound_win   = new Audio('assets/SoundScenarioSMC_win.mp3');
+            const welcomeSound           = new Audio('assets/01-Welcome.mp3');
+            const instruction1Sound      = new Audio('assets/02-Green Card.mp3');
+            const instruction3Sound      = new Audio('assets/04-Tap.mp3');
+            const winSound               = new Audio('assets/Tada_final.mp3');
 
-                if (color === "green") {
-                    cardElement.classList.add("green");
-                    playSound(clickSound)
-                    consecutiveRedCount = 0;
-                    console.log(`Added "green" class to ${cardId}`);
-                } else {
-                    cardElement.classList.remove("green");
-                    consecutiveRedCount += 1;
-                    console.log(`Removed "green" class from ${cardId}`);
-                    if (consecutiveRedCount > 3) {
-                        playSound(wrongWrongSound); // 4th+ straight red
-                    } else {
-                        playSound(wrongSound); // 1st–3rd red
-                    }
-                }
+            // 10 Random Encouragement Sounds
+            const encouragementSounds = [];
+            for (let i = 1; i <= 10; i++) {
+                encouragementSounds.push(new Audio(`assets/${i}.mp3`));
+            }
 
-                // Update overall progress, which then calls updateUI.
-                updateProgress();
-            };
-
-
-            // ------------------------------
-            // Board Command Configuration for Sequential Command Sending
-            // ------------------------------
-            const boardCommands = ["A1", "A2", "C1", "C2", "D1", "D2", "D3", "E1", "E2", "F1"];
-            let boardIndex = 0;
-
-            /**
-             * sendCommand(color)
-             *
-             * Constructs a command string using the current board identifier from boardCommands
-             * and the provided color ("green" or "red"). The command is prefixed with the expected
-             * "FROM NANO X:" string, where X is the board letter (derived from the board identifier).
-             * The command is then sent via WebSocket to the Node.js server.
-             *
-             * @param {string} color - The LED color command ("green" or "red").
-             */
-            //function sendCommand(color) {
-            //    // Get the current board command (e.g., "A1")
-            //    const boardCmd = boardCommands[boardIndex];
-            //    // Derive the board letter (first character)
-            //    const boardLetter = boardCmd.charAt(0);
-            //    // Construct the full command string
-            //    const command = "FROM NANO " + boardLetter + ": " + boardCmd + "_" + color.toUpperCase();
-            //    socket.send(command);
-            //    console.log("Sent command:", command);
-            //    boardIndex = (boardIndex + 1) % boardCommands.length;
-            //}
-            // ------------------------------
-            // Sound managment: playSound(newSound)
-            // ------------------------------
-
-            function playSound(newSound) {
-                // Pause and reset the current sound if it's playing
+            function playSound(snd) {
                 if (currentSound && !currentSound.paused) {
                     currentSound.pause();
                     currentSound.currentTime = 0;
                 }
-                // Set and play the new sound, and catch any errors if the play is interrupted
-                currentSound = newSound;
-                const playPromise = newSound.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(error => {
-                        // Optionally log the error or simply ignore it
-                        console.error("Audio play error:", error);
-                    });
-                }
+                currentSound = snd;
+                const p = snd.play();
+                if (p !== undefined) p.catch(e => console.error("Audio error:", e));
             }
 
+            // Independent function to play the "pop" sound so it doesn't interrupt the voice
+            function playClickSound(isWrong = false, isReallyWrong = false) {
+                let snd = clickSound;
+                if (isReallyWrong) snd = wrongWrongSound;
+                else if (isWrong) snd = wrongSound;
 
+                snd.currentTime = 0;
+                const p = snd.play();
+                if (p !== undefined) p.catch(e => console.error("Click Audio error:", e));
+            }
 
-            // ------------------------------
-            // UI Update Functions
-            // ------------------------------
+            // ==========================================
+            // WEBSOCKET
+            // ==========================================
+            socket = new WebSocket('ws://' + window.location.hostname);
+            socket.onopen = () => console.log("Connected to WebSocket server");
+
+            socket.onmessage = (event) => {
+                let rawMsg = event.data.trim();
+
+                // Handle synced button clicks
+                if (rawMsg.startsWith('{')) {
+                    try {
+                        const data = JSON.parse(rawMsg);
+                        if (data.type === 'SYNC_CLICK' && data.id) {
+                            const btn = document.getElementById(data.id);
+                            if (btn) {
+                                window.isRemoteAction = true;
+                                btn.click();
+                                window.isRemoteAction = false;
+                            }
+                        }
+                    } catch (e) {
+                        console.error("WebSocket JSON parse error:", e);
+                    }
+                    return; 
+                }
+
+                if (rawMsg.includes("Resetting LEDs")) return;
+                if (rawMsg.toLowerCase().includes("from nano")) {
+                    const ci = rawMsg.indexOf(":");
+                    if (ci !== -1) rawMsg = rawMsg.substring(ci + 1).trim();
+                }
+
+                const message = rawMsg.toLowerCase();
+                const regex = /^(a1|a2|c1|c2|d1|d2|d3|e1|e2|f1)_(green|red)$/i;
+                const match = message.match(regex);
+                if (!match) return;
+
+                const stationId = match[1];
+                const color     = match[2];
+                const now       = Date.now();
+
+                if (lastScanTimeByStation[stationId] && (now - lastScanTimeByStation[stationId] < DEBOUNCE_MS)) return;
+                lastScanTimeByStation[stationId] = now;
+                if (usedStations.has(stationId)) return;
+
+                resetInactivityTimer();
+
+                // If transition screen or milestones block input, don't update cards
+                if (transitionScreen.style.display === 'flex') return;
+                if (milestoneCAWinPlayed && scenario1Page.style.display !== 'none') return;
+                if (milestone100Played) return;
+
+                const selector = (scenario1Page.style.display !== 'none')
+                    ? "#cards-all .card"
+                    : "#cards-all-sm .card";
+                const allCards = Array.from(document.querySelectorAll(selector));
+
+                if (color === "green") {
+                    const firstRed = allCards.find(c => !c.classList.contains("green"));
+                    if (firstRed) {
+                        firstRed.classList.add("green");
+                        usedStations.add(stationId);
+                        
+                        playClickSound(false, false);
+                        consecutiveRedCount = 0;
+                        updateProgress();
+                    }
+                } else {
+                    const greens = allCards.filter(c => c.classList.contains("green"));
+                    if (greens.length > 0) {
+                        greens[greens.length - 1].classList.remove("green");
+                        consecutiveRedCount++;
+                        
+                        playClickSound(true, consecutiveRedCount > 3);
+                        updateProgress();
+                    }
+                }
+            };
+
+            // ==========================================
+            // PROGRESS UPDATE
+            // ==========================================
             function updateProgress() {
-                let greenCards = 0;
+                let milestoneTriggered = false;
 
-                // When Scenario 1 is active, count the green cards in "#cards-all"
                 if (scenario1Page.style.display !== 'none') {
-                    greenCards = document.querySelectorAll("#cards-all .card.green").length;
-                }
-                // When Scenario 2 is active, count the green cards in "#cards-all-sm"
-                else if (scenario2Page.style.display !== 'none') {
-                    greenCards = document.querySelectorAll("#cards-all-sm .card.green").length;
-                }
+                    const green = document.querySelectorAll("#cards-all .card.green").length;
 
-                cardCount = greenCards;
-                console.log("Updated cardCount:", cardCount);
-
-                // If Scenario 1 is active and we've reached exactly 5 green cards,
-                // automatically switch to Scenario 2 after 5 seconds.
-                if (scenario1Page.style.display !== 'none' && cardCount === 5) {
-                    setTimeout(() => {
-                        // Double-check that we're still in Scenario 1 before switching.
-                        if (scenario1Page.style.display !== 'none') {
-                            console.log("Auto-switching to Scenario 2 now.");
-                            scenario1Page.style.display = 'none';
-                            scenario2Page.style.display = 'flex';
-                            // Recreate Scenario 2's cards with unique IDs.
-                            initializeScenario2Cards();
-                        }
-                    }, 5000); // Wait 5 seconds before switching.
-                }
-
-                // Now update the UI messages and animations based on the new cardCount.
-                updateUI();
-            }
-
-
-            function initializeCards() {
-                // Create cards in the container for Scenario 1 (with id 'cards-all')
-                // Assume boardCommands is the array of board codes (e.g., ["A1", "A2", "C1", ...])
-                if (cardsCA && cardsCA.innerHTML.trim() === "") {
-                    boardCommands.forEach(boardCmd => {
-                        const card = document.createElement('div');
-                        card.classList.add('card');
-                        // Set the id to lowercase, e.g., "card-a1"
-                        card.id = "card-" + boardCmd.toLowerCase();
-                        cardsCA.appendChild(card);
-                    });
-                }
-            }
-
-            function initializeScenario2Cards() {
-                if (cardsSM) {
-                    cardsSM.innerHTML = ''; // Clear any existing elements.
-                    boardCommands.forEach(boardCmd => {
-                        const card = document.createElement('div');
-                        card.classList.add('card');
-                        // Use a "-sm" suffix for Scenario 2 IDs, e.g., "card-a1-sm".
-                        card.id = "card-" + boardCmd.toLowerCase() + "-sm";
-                        // Optionally copy the green state from Scenario 1 (if needed):
-                        let sourceCard = document.getElementById("card-" + boardCmd.toLowerCase());
-                        if (sourceCard && sourceCard.classList.contains("green")) {
-                            card.classList.add("green");
-                        }
-                        cardsSM.appendChild(card);
-                    });
-                }
-            }
-
-
-            function createCards(container) {
-                container.innerHTML = '';
-                boardCommands.forEach(boardCmd => {
-                    const card = document.createElement('div');
-                    card.classList.add('card');
-                    card.id = "card-" + boardCmd.toLowerCase();
-                    container.appendChild(card);
-                });
-            }
-            // For Scenario 2 (San Mateo)
-            function createCardsScenario2(container) {
-                container.innerHTML = '';
-                boardCommands.forEach(boardCmd => {
-                    const card = document.createElement('div');
-                    card.classList.add('card');
-                    card.id = "card-" + boardCmd.toLowerCase() + "-sm";
-                    container.appendChild(card);
-                });
-            }
-
-            function updateUI() {
-                // --- Scenario 1 (California) ---
-                if (scenario1Page.style.display !== 'none') {
-                    if (cardCount === 3 && !milestone30Played) {
-                        messageCA.textContent = "California state has reached 30% clean energy by 1985!";
+                    if (green === 2 && !milestoneCA40Played) {
+                        messageCA.textContent = "California was already generating about 30% clean electricity by the mid-1980s — one of the first states to lead on renewables!";
                         playSound(scenarioCASound_30);
-                        animateElement(messageCA, 'button-click', 300);
-                        milestone30Played = true;
-                    } else if (cardCount === 5 && !milestone56Played) {
-                        messageCA.textContent = "That’s right! California currently uses about 56% of clean electricity!";
-                        // 1) play the initial “you won” (confetti) sound
-                        playSound(winSound);
+                        milestoneCA40Played = true;
+                        milestoneTriggered = true;
 
-                        // 2) show the confetti animations
-                        const sunburstEl = document.getElementById('sunburst');
+                    } else if (green === 3 && !milestoneCAWinPlayed) {
+                        milestoneCAWinPlayed = true;
+                        milestoneTriggered = true;
+                        messageCA.textContent = "That's right! California currently generates about 56% of its electricity from clean sources — and it's still climbing!";
+
+                        const sunburstEl       = document.getElementById('sunburst');
                         const extraAnimationEl = document.getElementById('extra-animation');
-                        sunburstEl.style.display = 'block';
+                        playSound(winSound);
+                        sunburstEl.style.display       = 'block';
                         extraAnimationEl.style.display = 'block';
 
-                        // 3) after 2.8s hide them and play the CA‑win narration
                         setTimeout(() => {
-                            sunburstEl.style.display = 'none';
+                            sunburstEl.style.display       = 'none';
                             extraAnimationEl.style.display = 'none';
-
                             playSound(scenarioCASound_win);
 
-                            // 4) when that narration ends, wait 1s and then play the SMC‑start sound
-                            scenarioCASound_win.addEventListener('ended', () => {
-                                setTimeout(() => {
-                                    playSound(scenarioSMCSound_Start);
-                                }, 1000);
-                            }, {
-                                once: true
-                            });
+                            if (socket && socket.readyState === WebSocket.OPEN) socket.send("RESTART");
 
-                        }, 1500);
-                        // 5) still show your modal after a short delay
-                        setTimeout(showModal, 500);
-                        milestone56Played = true;
-                    } else {
-                        messageCA.textContent = "";
+                            usedStations.clear();
+                            lastScanTimeByStation = {};
+                            consecutiveRedCount   = 0;
+
+                            buildSMCards();
+                            
+                            // Hide California Page and Show Intermediate Transition Screen
+                            scenario1Page.style.display = 'none';
+                            transitionScreen.style.display = 'flex';
+                        }, 2000);
+                    }
+
+                } else {
+                    const green = document.querySelectorAll("#cards-all-sm .card.green").length;
+
+                    if (green === 5 && !milestone100Played) {
+                        milestone100Played = true;
+                        milestoneTriggered = true;
+                        messageSM.textContent = "You got it! San Mateo County is the first county in the United States to serve 100% clean electricity to all its residents!";
+                        playSound(scenarioSMCSound_win);
+                        animateElement(messageSM, 'button-click', 300);
+                        setTimeout(showCelebration, 800);
                     }
                 }
 
-                // --- Scenario 2 (San Mateo County) ---
-                if (scenario2Page.style.display !== 'none') {
-                    if (cardCount === 7) {
-                        messageSM.textContent = "You’re getting close! San Mateo reached 75% clean electricity in 2016";
-                        playSound(scenarioSMCSound_70);
-                        animateElement(messageSM, 'button-click', 300);
-                        milestone70Played = true;
-                    } else if (cardCount === 10) {
-                        messageSM.textContent = "You got it! San Mateo serves 100% clean electricity – leading the nation!";
-                        playSound(scenarioSMCSound_win);
-                        animateElement(messageSM, 'button-click', 300);
-                        milestone100Played = true;
-                        setTimeout(showFinalModal, 1000);
-                    } else {
-                        messageSM.textContent = "";
-                    }
+                // Play a random encouragement clip if NO milestone was triggered on this tap
+                if (!milestoneTriggered) {
+                    const randIndex = Math.floor(Math.random() * encouragementSounds.length);
+                    playSound(encouragementSounds[randIndex]);
                 }
             }
 
-            // ------------------------------
-            // Reset Function: Resets UI and Variables to Start State
-            // ------------------------------
-            function resetExhibit() {
-                console.log('=== RESET EXHIBIT CALLED ===');
+            // ==========================================
+            // TRANSITION SCREEN NAVIGATION
+            // ==========================================
+            transitionNextBtn.addEventListener('click', () => {
+                animateButton(transitionNextBtn);
+                transitionScreen.style.display = 'none';
+                showScenario2();
+                playSound(scenarioSMCSound_Start);
+            });
 
-                cardCount = 0;
-                currentInstruction = 1;
-                boardIndex = 0;
+            // ==========================================
+            // CELEBRATION OVERLAY
+            // ==========================================
+            function spawnConfetti() {
+                const colors = ['#69f0ae','#00e676','#ffeb3b','#ff8a00','#e52e71','#64ffda','#b9f6ca'];
+                for (let i = 0; i < 60; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('confetti-dot');
+                    dot.style.cssText = `
+                        left: ${Math.random() * 100}%;
+                        top: ${-10 - Math.random() * 30}px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        width: ${6 + Math.random() * 10}px;
+                        height: ${6 + Math.random() * 10}px;
+                        animation-duration: ${2 + Math.random() * 3}s;
+                        animation-delay: ${Math.random() * 2}s;
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                    `;
+                    celebrationOverlay.appendChild(dot);
+                }
+            }
 
-                // Hide everything
-                instructionContainer.style.display = 'none';
-                mainScreen.style.display = 'none';
-                scenario1Page.style.display = 'none';
+            let celebCountdownInterval = null;
+
+            function showCelebration() {
+                const old = celebrationText;
+                old.style.animation = 'none';
+                old.offsetHeight;
+                old.style.animation = '';
+
+                celebrationOverlay.classList.add('active');
+                spawnConfetti();
+                playSound(winSound);
+
+                let secsLeft = 8;
+                celebCountdownNum.textContent = secsLeft;
+                celebCountdownEl.style.display = 'block';
+                presenterRestartCeleb.style.display = 'none'; 
+
+                if (celebCountdownInterval) clearInterval(celebCountdownInterval);
+                celebCountdownInterval = setInterval(() => {
+                    secsLeft--;
+                    celebCountdownNum.textContent = secsLeft;
+                    if (secsLeft <= 0) {
+                        clearInterval(celebCountdownInterval);
+                        celebCountdownInterval = null;
+                        hideCelebration();
+                        startResetSequence();
+                    }
+                }, 1000);
+            }
+
+            function hideCelebration() {
+                celebrationOverlay.classList.remove('active');
+                celebrationOverlay.querySelectorAll('.confetti-dot').forEach(d => d.remove());
+                if (celebCountdownInterval) { clearInterval(celebCountdownInterval); celebCountdownInterval = null; }
+            }
+
+            presenterRestartCeleb.addEventListener('click', () => {
+                hideCelebration();
+                resetExhibit();
+            });
+
+            presenterRestartEnd.addEventListener('click', () => {
+                resetExhibit();
+            });
+
+            // ==========================================
+            // CARD SETUP
+            // ==========================================
+            function createCards(container) {
+                container.innerHTML = '';
+                boardCommands.forEach((cmd, i) => {
+                    const card = document.createElement('div');
+                    card.classList.add('card');
+                    card.id = "card-" + cmd.toLowerCase();
+                    const pct = document.createElement('span');
+                    pct.classList.add('card-percentage');
+                    pct.textContent = ((i + 1) * 20) + '%';
+                    card.appendChild(pct);
+                    container.appendChild(card);
+                });
+            }
+
+            function buildSMCards() {
+                messageSM.textContent = "";
+                cardsSM.innerHTML = '';
+                boardCommands.forEach((cmd, i) => {
+                    const card = document.createElement('div');
+                    card.classList.add('card');
+                    card.id = "card-" + cmd.toLowerCase() + "-sm";
+                    const pct = document.createElement('span');
+                    pct.classList.add('card-percentage');
+                    pct.textContent = ((i + 1) * 20) + '%';
+                    card.appendChild(pct);
+                    cardsSM.appendChild(card);
+                });
+            }
+
+            // ==========================================
+            // SCENARIO NAVIGATION
+            // ==========================================
+            function showScenario1() {
+                scenario1Page.style.display = 'flex';
+                transitionScreen.style.display = 'none';
                 scenario2Page.style.display = 'none';
-                modal.style.display = 'none';
-                finalModal.style.display = 'none';
-                header.style.display = 'none';
+                playSound(scenarioCASound_Start);
+                createCards(cardsCA);
+            }
+
+            function showScenario2() {
+                scenario1Page.style.display = 'none';
+                transitionScreen.style.display = 'none';
+                scenario2Page.style.display = 'flex';
+            }
+
+            function showTheEndScreen() {
+                mainScreen.style.display    = 'none';
+                scenario2Page.style.display = 'none';
+                transitionScreen.style.display = 'none';
+                hideCelebration();
+                theEndScreen.style.display  = 'block';
+                presenterRestartEnd.style.display = (appMode === 'presenter') ? 'block' : 'none';
+            }
+
+            // ==========================================
+            // RESET
+            // ==========================================
+            function resetExhibit() {
+                fetch('/api/log-restart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                })
+                .then(r => r.json())
+                .then(d => { if (d.success) console.log(`✓ Restart logged: #${d.count}`); })
+                .catch(e => console.error('Log restart error:', e));
+
+                if (socket && socket.readyState === WebSocket.OPEN) socket.send("RESTART");
+
+                stopInactivityWatch();
+
+                currentInstruction    = 1;
+                consecutiveRedCount   = 0;
+                lastScanTimeByStation = {};
+                usedStations          = new Set();
+
+                milestoneCA40Played  = false;
+                milestoneCAWinPlayed = false;
+                milestone100Played   = false;
+
+                instructionContainer.style.display = 'none';
+                mainScreen.style.display           = 'none';
+                scenario1Page.style.display        = 'none';
+                scenario2Page.style.display        = 'none';
+                transitionScreen.style.display     = 'none';
+                hideCelebration();
+                header.style.display               = 'none';
+                theEndScreen.style.display         = 'none';
+                presenterRestartEnd.style.display  = 'none';
+                surveyOverlay.style.display        = 'none';
+
                 messageCA.textContent = "";
                 messageSM.textContent = "";
 
-                // Show the start/home screen
-                startScreen.style.display = 'flex';
-
-                // Reset milestone flags, recreate cards if needed, etc.
-                milestone30Played = false;
-                milestone56Played = false;
-                milestone70Played = false;
-                milestone100Played = false;
                 createCards(cardsCA);
-                createCardsScenario2(cardsSM);
+                buildSMCards();
 
-                // Logging (optional)
-                console.log('=== RESET COMPLETE, back to home screen ===');
+                if (appMode === 'presenter') {
+                    header.style.display     = 'flex';
+                    mainScreen.style.display = 'block';
+                    showScenario1();
+                } else {
+                    startScreen.style.display = 'flex';
+                }
             }
 
-
-
-            // ------------------------------
-            // Instruction Navigation Functions
-            // ------------------------------
+            // ==========================================
+            // INSTRUCTIONS
+            // ==========================================
             function showInstructionScreen(index) {
-                console.log('showInstructionScreen called with index:', index);
-                // Clear any pending instruction sound timer
-                if (instructionSoundTimer) {
-                    clearTimeout(instructionSoundTimer);
-                    instructionSoundTimer = null;
-                }
-
+                if (instructionSoundTimer) { clearTimeout(instructionSoundTimer); instructionSoundTimer = null; }
                 currentInstruction = index;
-                for (let i = 0; i < instructionScreens.length; i++) {
-                    instructionScreens[i].style.display = 'none';
-                }
+                for (let i = 0; i < instructionScreens.length; i++) instructionScreens[i].style.display = 'none';
                 document.getElementById('instruction-screen-' + index).style.display = 'flex';
                 instructionBack.style.display = (index === 1) ? 'none' : 'inline-block';
-                instructionNext.textContent = (index === totalInstructions) ? 'Continue' : 'Next';
-
-                // Play the corresponding instruction sound based on the screen index
-                switch (index) {
-                    case 1:
-                        instructionSoundTimer = setTimeout(() => {
-                            playSound(instruction1Sound);
-                        }, 5200);
-                        break;
-                    case 2:
-                        playSound(instruction2Sound);
-                        break;
-                    case 3:
-                        playSound(instruction3Sound);
-                        break;
-                    default:
-                        break;
-                }
+                instructionNext.textContent   = (index === totalInstructions) ? 'Continue' : 'Next';
+                if (index === 1) instructionSoundTimer = setTimeout(() => playSound(instruction1Sound), 5200);
+                if (index === 2) playSound(instruction3Sound);
             }
+
             instructionBack.addEventListener('click', () => {
                 animateButton(instructionBack);
-                if (currentInstruction > 1) {
-                    showInstructionScreen(currentInstruction - 1);
-                }
+                if (currentInstruction > 1) showInstructionScreen(currentInstruction - 1);
             });
+
             instructionNext.addEventListener('click', () => {
                 animateButton(instructionNext);
                 if (currentInstruction < totalInstructions) {
                     showInstructionScreen(currentInstruction + 1);
                 } else {
-                    // Clear any pending instruction sound timer before moving on
-                    if (instructionSoundTimer) {
-                        clearTimeout(instructionSoundTimer);
-                        instructionSoundTimer = null;
-                    }
+                    if (instructionSoundTimer) { clearTimeout(instructionSoundTimer); instructionSoundTimer = null; }
                     instructionContainer.style.display = 'none';
-                    mainScreen.style.display = 'block';
+                    mainScreen.style.display           = 'block';
                     showScenario1();
-                    updateUI();
                 }
             });
 
-            // ------------------------------
-            // Scenario Navigation Functions
-            // ------------------------------
-            function showScenario1() {
-                scenario1Page.style.display = 'flex';
-                scenario2Page.style.display = 'none';
-                playSound(scenarioCASound_Start);
-                initializeCards(); // Create cards only once if not already created.
-            }
-
-            function showScenario2() {
-                scenario1Page.style.display = 'none';
-                scenario2Page.style.display = 'flex';
-            }
-
-            // ------------------------------
-            // Event Handlers
-            // ------------------------------
+            // ==========================================
+            // START BUTTON
+            // ==========================================
             startButton.addEventListener('click', () => {
                 animateButton(startButton);
-                playSound(clickSound);
+                playClickSound(false, false);
                 playSound(welcomeSound);
-                startScreen.style.display = 'none';
-                header.style.display = 'block';
+                startScreen.style.display          = 'none';
+                header.style.display               = 'flex';
                 instructionContainer.style.display = 'flex';
                 showInstructionScreen(1);
-            });
-            if (scenario1Next) {
-                scenario1Next.addEventListener('click', () => {
-                    animateButton(scenario1Next);
-                    playSound(clickSound);
-                    showScenario2();
-                });
-            }
-
-            if (scenario2Back) {
-                scenario2Back.addEventListener('click', () => {
-                    animateButton(scenario2Back);
-                    playSound(clickSound);
-                    showScenario1();
-                });
-            }
-
-            addCardButton.addEventListener('click', () => {
-                animateButton(addCardButton);
-                playSound(clickSound);
-                if (cardCount < 10) {
-                    cardCount++;
-                    updateUI();
-                    // Send command via WebSocket for green card
-                    sendCommand("green");
-                }
-            });
-            const scenario1Back = document.getElementById('scenario1-back');
-            if (scenario1Back) {
-                scenario1Back.addEventListener('click', () => {
-                    animateButton(scenario1Back);
-                    playSound(clickSound);
-                    scenario1Page.style.display = 'none';
-                    mainScreen.style.display = 'none';
-                    instructionContainer.style.display = 'flex';
-                    showInstructionScreen(totalInstructions);
-                });
-            }
-            removeCardButton.addEventListener('click', () => {
-                animateButton(removeCardButton);
-                playSound(wrongSound);
-                if (cardCount > 0) {
-                    cardCount--;
-                    updateUI();
-                    // Send command via WebSocket for red card
-                    sendCommand("red");
-                }
-            });
-            restartButton.addEventListener('click', function() {
-                console.log('Restart button clicked!');
-                resetExhibit();
+                startInactivityWatch();
             });
 
-            // ------------------------------
-            // Modal and Final Modal Handling
-            // ------------------------------
-            function showModal() {
-                modal.style.display = 'block';
-                setTimeout(hideModal, 2000);
+            restartButton.addEventListener('click', () => resetExhibit());
+
+            // ==========================================
+            // HELPERS
+            // ==========================================
+            function animateButton(btn) {
+                btn.classList.add('button-click');
+                setTimeout(() => btn.classList.remove('button-click'), 200);
             }
 
-            function hideModal() {
-                modal.style.display = 'none';
+            function animateElement(el, cls, dur = 500) {
+                el.classList.add(cls);
+                setTimeout(() => el.classList.remove(cls), dur);
             }
-            modalClose.addEventListener('click', () => {
-                hideModal();
-                // Automatic transition: if in Scenario 1, switch to Scenario 2 and play start sound.
-                if (scenario1Page.style.display !== 'none') {
-                    showScenario2();
-                    playSound(scenarioSMCSound_Start);
-                }
-            });
-
-            function showFinalModal() {
-                finalModal.style.display = 'block';
-            }
-
-            function hideFinalModal() {
-                finalModal.style.display = 'none';
-            }
-
-            // ------------------------------
-            // sendCommand(color)
-            // ------------------------------
-            /**
-             * Constructs a command string using the current board command from the boardCommands array
-             * and the provided color ("green" or "red"). The command is prefixed with the expected
-             * "FROM NANO X:" string (where X is the board letter derived from the board identifier)
-             * and then sent via the WebSocket to the Node.js server, which forwards it to the Arduino.
-             *
-             * For example, if boardCommands[boardIndex] is "A1" and color is "green",
-             * the function sends: "FROM NANO A: A1_GREEN".
-             *
-             * @param {string} color - The LED color command ("green" or "red").
-             */
-            function sendCommand(color) {
-                // Get the current board command (for example, "A1")
-                const boardCmd = boardCommands[boardIndex];
-                // Prepend the "WEBSITE:" prefix to indicate the source.
-                const command = "WEBSITE:" + boardCmd + "_" + color.toUpperCase();
-                // Append a newline so Arduino's readStringUntil('\n') works as expected.
-                // Delay sending the command 200 ms
-                setTimeout(() => {
-                    socket.send(command + "\n");
-                    console.log("Sent command:", command);
-                    boardIndex = (boardIndex + 1) % boardCommands.length;
-                }, 200);
-            }
-
-
-            function showTheEndScreen() {
-                mainScreen.style.display = 'none';
-                scenario2Page.style.display = 'none';
-                modal.style.display = 'none';
-                finalModal.style.display = 'none';
-                theEndScreen.style.display = 'block';
-            }
-
-
-            // theEndButton.addEventListener('click', () => {
-            //  hideFinalModal();
-            //  showTheEndScreen();
-            //}); 
         });
     </script>
 </body>
-
 </html>
