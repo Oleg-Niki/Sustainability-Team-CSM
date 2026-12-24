@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+node_modules/
+*.log
+restart_log.csv
+survey_log.csv
+credentials.json
+service-account*.json
