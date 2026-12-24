@@ -1,6 +1,6 @@
-# SIM Mateo - Clean Energy Exhibit
+# SIM Mateo · Interactive clean energy exhibit
 
-This project is an interactive **clean energy education exhibit** designed for public outreach and STEM events. Participants can visualize California and San Mateo County’s progress in renewable electricity, using physical controls (Arduino-powered LEDs) and an engaging web interface. It is intended for classroom, science fair, and outreach demonstrations.
+Visitors use physical controls to explore renewable electricity in San Mateo County and across California. Arduino boards drive the LEDs, and a Node.js server relays hardware events to the browser over WebSockets. The College of San Mateo team developed the exhibit for classrooms and public STEM events.
 
 ---
 
@@ -80,14 +80,23 @@ Install dependencies:
 
 ```bash
 npm install
+```
+
 Edit server.js to match your Arduino MEGA serial port (portName, e.g. COM9 for Windows or /dev/ttyACM0 for Linux).
 
 Start the server (as admin/root if needed for port 80):
+
+```bash
 node server.js
 ```
-3. Web Interface
+
+### 3. Web interface
+
 Open a browser on the same machine and go to http://localhost/ (or your server’s LAN IP).
-```bash
+
+## Project Structure
+
+```text
 /index.html       <-- Main web interface
 /server.js        <-- Node.js bridge/server
 /package.json     <-- Node.js dependencies
@@ -99,7 +108,8 @@ Open a browser on the same machine and go to http://localhost/ (or your server�
 /assets/          <-- Sound, images, and animation assets for UI
 ```
 
-Customization
+## Customization
+
 UI/UX: Edit index.html and /assets/ for your theme, sounds, and milestone messages.
 
 Milestones: Logic for clean energy % milestones, sound triggers, and animations are in index.html JS.
@@ -108,7 +118,8 @@ LED mapping: Pin numbers and logic are in the Arduino .ino files.
 
 Serial port name: Change in server.js if you use a different OS or port number.
 
-Troubleshooting
+## Troubleshooting
+
 Serial port not found: Check the portName in server.js matches your Arduino MEGA port.
 
 Permission issues on port 80: Run server as administrator, or change the port to e.g. 8080 in server.js and update the WebSocket URL in index.html.
@@ -117,32 +128,42 @@ Sounds not playing: Make sure all .mp3 and other audio files are present in /ass
 
 LEDs not responding: Double-check wiring, correct firmware flashed, and Serial connections between boards.
 
-License
+## License
+
 MIT License.
 Feel free to use, modify, and share for non-commercial educational purposes. Please credit the original author(s).
 
-Acknowledgements
+## Acknowledgements
+
 Developed for SIM Mateo, College of San Mateo and local STEM outreach.
 
 Special thanks to all contributors, instructors, and students.
 
-bash
-Copy
-Edit
+## Exhibit reference
 
+[Schematics and diagrams](https://miro.com/app/board/uXjVNsFsbDc=/)
 
+### Room 2 serial messages
 
+Green cards
 
-Schematics and diagrams - https://miro.com/app/board/uXjVNsFsbDc=/
-
-Add as green:
+```text
 Received from Serial: Room 2: Card#: 73 28 1E 2A
 Received from Serial: Room 2: Card#: 53 0E 5C 10
 Received from Serial: Room 2: Card#: 73 48 AC E4
 
-Add ad red:
+```
+
+Red cards
+
+```text
 Received from Serial: Room 2: Card#: A3 B9 6D 29
 Received from Serial: Room 2: Card#: 43 6D 2D 10
 
-restart:
+```
+
+Restart card
+
+```text
 Received from Serial: Room 2: Card#: 23 9D C2 0D
+```
