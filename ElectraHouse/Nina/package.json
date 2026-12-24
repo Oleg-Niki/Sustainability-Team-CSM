@@ -1,12 +1,12 @@
 {
   "dependencies": {
     "@serialport/parser-readline": "^12.0.0",
-    "express": "^4.21.2",
+    "express": "^4.22.3",
     "http": "^0.0.1-security",
     "serialport": "^12.0.0",
-    "socket.io": "^4.7.5",
+    "socket.io": "^4.8.4",
     "websocket": "^1.0.35",
-    "ws": "^8.18.0"
+    "ws": "^8.23.4"
   },
   "name": "client_recieve",
   "version": "1.0.0",
@@ -19,5 +19,8 @@
   "author": "Nina Chung",
   "license": "ISC",
   "keywords": [],
-  "description": ""
+  "description": "",
+  "overrides": {
+    "ws": "$ws"
+  }
 }
