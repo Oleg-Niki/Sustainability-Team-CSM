@@ -79,7 +79,8 @@ Visitors use physical controls to explore renewable electricity in San Mateo Cou
 Install dependencies:
 
 ```bash
-npm install
+cd "SIM Mateo"
+npm ci
 ```
 
 Edit server.js to match your Arduino MEGA serial port (portName, e.g. COM9 for Windows or /dev/ttyACM0 for Linux).
@@ -145,25 +146,6 @@ Special thanks to all contributors, instructors, and students.
 
 ### Room 2 serial messages
 
-Green cards
+Use the local exhibit card mapping for green, red and restart events. Keep real card identifiers out of shared logs. Example format with the identifier masked
 
-```text
-Received from Serial: Room 2: Card#: 73 28 1E 2A
-Received from Serial: Room 2: Card#: 53 0E 5C 10
-Received from Serial: Room 2: Card#: 73 48 AC E4
-
-```
-
-Red cards
-
-```text
-Received from Serial: Room 2: Card#: A3 B9 6D 29
-Received from Serial: Room 2: Card#: 43 6D 2D 10
-
-```
-
-Restart card
-
-```text
-Received from Serial: Room 2: Card#: 23 9D C2 0D
-```
+`Received from Serial: Room 2: Card#: XX XX XX XX`
